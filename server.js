@@ -26,7 +26,7 @@ app.use(express.json());
 
 // MySQL 커넥션 풀 (연결 끊김 자동 복구 및 재사용)
 const pool = mysql.createPool({
-  host: database,
+  host: 'database',
   user: 'root',
   password: '1234',
   database: 'green',
