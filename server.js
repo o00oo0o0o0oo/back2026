@@ -1,4 +1,4 @@
-require('dotenv').config();
+// require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
@@ -7,19 +7,13 @@ const jwt = require('jsonwebtoken');
 const mysql = require('mysql');
 
 const app = express();
-const port = Number(process.env.PORT) || 9070;
+const port = 9070;
 
-const SECRET_KEY = process.env.JWT_SECRET;
-if (!SECRET_KEY) {
-  console.error('환경변수 JWT_SECRET이 설정되지 않았습니다. backend/.env 파일을 확인하세요.');
-  process.exit(1);
-}
+// JWT 시크릿 키 (로컬 테스트 전용)
+const SECRET_KEY = 'local-dev-secret-key';
 
-// 허용 출처 화이트리스트 제한
-const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:3000')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// 허용 출처
+const allowedOrigins = ['http://localhost:3000'];
 
 app.use(
   cors({
@@ -27,6 +21,7 @@ app.use(
     credentials: true,
   })
 );
+
 app.use(express.json());
 
 // MySQL 커넥션 풀 (연결 끊김 자동 복구 및 재사용)
