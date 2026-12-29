@@ -31,10 +31,10 @@ app.use(express.json());
 
 // MySQL 커넥션 풀 (연결 끊김 자동 복구 및 재사용)
 const pool = mysql.createPool({
-  host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'root',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'green',
+  host: database,
+  user: 'root',
+  password: '1234',
+  database: 'green',
   connectionLimit: 10,
 });
 
